@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamer Nexus - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Notificaciones -->
+    <div id="toast-box"></div>
+
+    <div class="container" id="mainContainer">
+        <!-- Decoración -->
+        <div class="decor-line dl-1"></div>
+        <div class="decor-line dl-2"></div>
+
+        <!-- LOGIN -->
+        <div class="form-section login-section mobile-active" id="loginPanel">
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Usuario o Correo</label>
+                    <input type="text" id="loginUser" required placeholder="Ingresa tu ID">
+                </div>
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="loginPass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn">Conectar</button>
+                <p class="switch-text">
+                    ¿No tienes cuenta? <span onclick="toggleForms()">Regístrate aquí</span>
+                </p>
+            </form>
+        </div>
+
+        <!-- IMAGEN AL COSTADO -->
+    <div class="image-section">
+        <img src="img/image.png" alt="Gaming">
+    </div>
+
+        <!-- REGISTRO -->
+        <div class="form-section register-section" id="registerPanel">
+            <h2>Crear Cuenta</h2>
+            <form id="registerForm">
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Nombre</label>
+                        <input type="text" id="regName" required placeholder="Juan">
+                    </div>
+                    <div class="input-group">
+                        <label>Apellido</label>
+                        <input type="text" id="regSurname" required placeholder="Pérez">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="regEmail" required placeholder="ejemplo@correo.com">
+                </div>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Fecha de Nacimiento</label>
+                        <input type="date" id="regDate" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Usuario</label>
+                        <input type="text" id="regUser" required placeholder="Gamer123">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="regPass" required placeholder="Crea una contraseña segura">
+                </div>
+
+                <button type="submit" class="btn">Registrar Jugador</button>
+                <p class="switch-text">
+                    ¿Ya tienes cuenta? <span onclick="toggleForms()">Inicia Sesión</span>
+                </p>
+            </form>
+        </div>
+    </div>
+
+<script src="login.js"></script>
+</body>
+</html>

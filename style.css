@@ -1,0 +1,385 @@
+/* --- RESET Y FUENTES --- */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Roboto:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f2f5;
+    background-image:
+        linear-gradient(45deg, #e0e0e0 25%, transparent 25%, transparent 75%, #e0e0e0 75%, #e0e0e0),
+        linear-gradient(45deg, #e0e0e0 25%, transparent 25%, transparent 75%, #e0e0e0 75%, #e0e0e0);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+    padding: 20px;
+}
+
+/* --- VARIABLES DE COLOR --- */
+:root {
+    --primary-orange: #ff6600;
+    --light-orange: #fff0e6;
+    --dark-grey: #2d2d2d;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.95);
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    height: 600px;
+    background: var(--glass);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 0 0 5px rgba(255, 102, 0, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    clip-path: polygon(0 0, 100% 0, 100% 95%, 95% 100%, 0 100%);
+}
+
+/* --- SECCIONES (LOGIN Y REGISTRO) --- */
+.forms-wrapper {
+    position: relative;
+    width: 55%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--white);
+    z-index: 2;
+}
+
+/* Formularios */
+.form-section {
+    width: 100%;
+    padding: 40px;
+    position: relative;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.6s ease-in-out;
+    background: var(--white);
+}
+
+.login-section {
+    z-index: 2;
+    display: flex;
+}
+
+.register-section {
+    z-index: 1;
+    display: none;
+}
+
+/* --- CLASES DE ESTADO --- */
+.container.active .login-section {
+    display: none;
+}
+
+.container.active .register-section {
+    display: flex;
+    z-index: 5;
+}
+
+/* --- IMAGEN AL COSTADO --- */
+.image-section {
+    position: relative;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* --- TIPOGRAFÍA Y ELEMENTOS --- */
+h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.5rem;
+    color: var(--dark-grey);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-left: 5px solid var(--primary-orange);
+    padding-left: 15px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    background: #f4f4f4;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: 'Roboto', sans-serif;
+    transition: 0.3s;
+}
+
+input:focus {
+    background: #fff;
+    border-color: var(--primary-orange);
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.2);
+}
+
+label {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
+    display: block;
+    font-weight: 500;
+}
+
+/* Grid para el registro */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* --- BOTONES --- */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary-orange);
+    color: white;
+    border: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #e65c00;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+}
+
+.switch-text {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.switch-text span {
+    color: var(--primary-orange);
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* --- DECORACIÓN GAMER --- */
+.decor-line {
+    position: absolute;
+    background: var(--primary-orange);
+}
+
+.dl-1 {
+    top: 20px;
+    right: 20px;
+    width: 100px;
+    height: 5px;
+    z-index: 10;
+}
+
+.dl-2 {
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 5px;
+    z-index: 10;
+}
+
+/* --- TOAST NOTIFICATIONS --- */
+#toast-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.toast {
+    background: white;
+    color: #333;
+    padding: 15px 25px;
+    margin-bottom: 10px;
+    border-left: 5px solid;
+    border-radius: 4px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    animation: slideIn 0.5s ease-in-out;
+    font-family: 'Roboto', sans-serif;
+    min-width: 300px;
+}
+
+.toast.success {
+    border-color: #2ecc71;
+}
+
+.toast.error {
+    border-color: #e74c3c;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* --- RESPONSIVE: TABLET --- */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 95%;
+        height: auto;
+        min-height: 500px;
+    }
+
+    .forms-wrapper {
+        width: 60%;
+    }
+
+    .image-section {
+        width: 40%;
+    }
+
+    .form-section {
+        padding: 30px;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
+
+/* --- RESPONSIVE: MOBILE --- */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 100%;
+        height: auto;
+        min-height: 600px;
+        flex-direction: column;
+        clip-path: none;
+        margin: 0;
+    }
+
+    /* Ocultar imagen en mobile */
+    .image-section {
+        display: none;
+    }
+
+    /* Expandir formularios al 100% */
+    .forms-wrapper {
+        width: 100% !important;
+        height: auto;
+    }
+
+    .form-section {
+        width: 100% !important;
+        max-width: 100% !important;
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        opacity: 1 !important;
+        background: var(--white);
+        display: none;
+        padding: 30px 20px;
+        height: auto;
+        min-height: 500px;
+    }
+
+    /* Mostrar solo la sección activa según JS */
+    .form-section.mobile-active {
+        display: flex !important;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .input-group {
+        margin-bottom: 12px;
+    }
+
+    input {
+        padding: 10px 12px;
+        font-size: 16px;
+    }
+
+    .btn {
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    #toast-box {
+        right: 10px;
+        left: 10px;
+    }
+
+    .toast {
+        min-width: auto;
+        margin-right: 0;
+    }
+}
